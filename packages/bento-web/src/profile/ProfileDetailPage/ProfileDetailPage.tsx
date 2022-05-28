@@ -19,6 +19,7 @@ import { Palette, usePalette } from './hooks/usePalette';
 import { ProfileEditButton } from './components/ProfileEditButton';
 
 import CheckCircleIcon from '@/assets/icons/ic-check-circle.svg';
+import { ProfileInstance } from '../components/ProfileInstance';
 
 const data = {
   color: '#39e27d',
@@ -48,15 +49,6 @@ const tabs = [
 const profile = ExampleUserProfile;
 
 const ProfilePage = () => {
-  const [isProfileImageModalVisible, setProfileImageModalVisible] =
-    useState<boolean>(false);
-
-  const [selectedTab, setSelectedTab] = useState<AddressProfileTab>(
-    AddressProfileTab.Links,
-  );
-
-  const palette = usePalette(data.color);
-
   const [title, description, image, url] = useMemo(
     () => [
       `${profile.displayName ?? profile.username} - Linky`,
@@ -83,64 +75,8 @@ const ProfilePage = () => {
         <meta property="og:url" content={url} />
         <meta property="twitter:url" content={url} />
       </DocumentHead>
-      <BackgroundGradient style={{ background: data.background }}>
-        <ProfileImageContainer>
-          <ClickableProfileImage
-            source={data.profileImageURL}
-            onClick={() => setProfileImageModalVisible((value) => !value)}
-          />
-        </ProfileImageContainer>
-      </BackgroundGradient>
-      <ProfileImageBottomSpacer />
-      <Information>
-        <Link href="/profile/edit" passHref>
-          <a>
-            <ProfileEditButton />
-          </a>
-        </Link>
-        <DisplayName>{profile.displayName ?? profile.username}</DisplayName>
-        <Username style={{ color: palette.primary }}>
-          {`@${profile.username}`}
-        </Username>
-        <Bio>{data.bio}</Bio>
-        <PrimaryArchievement>
-          <CheckCircleIcon color={palette.primary} />
-          <span>
-            Early holder of{' '}
-            <PrimaryArchievementLink style={{ color: palette.primary }}>
-              CloneX
-            </PrimaryArchievementLink>
-          </span>
-        </PrimaryArchievement>
-      </Information>
-      <InformationSpacer />
-      <Modal
-        visible={isProfileImageModalVisible}
-        onDismiss={() => setProfileImageModalVisible((value) => !value)}
-      >
-        <LargeProfileImage src={data.profileImageURL} />
-      </Modal>
-      <StickyTab
-        selected={selectedTab}
-        items={tabs}
-        onChange={(tab) => setSelectedTab(tab)}
-        primaryColor={palette.primary}
-        shadowColor={palette.primaryShadow}
-      />
-      <AnimatePresence initial={false}>
-        <TabContent palette={palette}>
-          {selectedTab === AddressProfileTab.Links && (
-            <AnimatedTab>
-              <ProfileLinkSection items={data.links} />
-            </AnimatedTab>
-          )}
-          {selectedTab === AddressProfileTab.Questions && (
-            <AnimatedTab>
-              <QuestionSection />
-            </AnimatedTab>
-          )}
-        </TabContent>
-      </AnimatePresence>
+
+      <ProfileInstance profile={profile} />
     </PageContainer>
   );
 };
