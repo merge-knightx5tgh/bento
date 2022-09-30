@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import styled from 'styled-components';
 
 import {
@@ -11,16 +12,14 @@ import { onMobile, onTablet } from '../utils/breakpoints';
 export const BackgroundSection: React.FC<TrackedSectionOptions> = ({
   ...trackedSectionOptions
 }) => {
+  const { t } = useTranslation('landing');
+
   return (
     <Wrapper {...trackedSectionOptions}>
       <Container>
         <Badge>BACKGROUND</Badge>
         <Title style={{ marginTop: 26 }}>
-          Before Bento,
-          <br />
-          proper dashboards
-          <br />
-          were not available.
+          {t('Dashboards That are Made Right.')}
         </Title>
         <Description style={{ marginTop: 24 }}>
           All dashboard services out there are either:
@@ -32,18 +31,6 @@ export const BackgroundSection: React.FC<TrackedSectionOptions> = ({
           Or maintained as close-source software.
           {`\n`}
           Both making them move timid outside their ecosystem.
-        </Description>
-        <Description style={{ marginTop: 20, color: 'white' }}>
-          We're building Bento to address this.
-          {`\n`}
-          Our goal is to make{' '}
-          <strong>every user track every asset they own,</strong>
-          {`\n`}
-          regardless of chains and types.
-          {`\n`}
-          We’re building <strong>open-source.</strong>
-          {`\n`}
-          Any developer can add support for their protocol/app freely.
         </Description>
 
         <BitcoinIllustContainer>
@@ -61,8 +48,7 @@ export const BackgroundSection: React.FC<TrackedSectionOptions> = ({
 
 const Wrapper = styled(TrackedSection)`
   margin: 0 auto;
-  padding-top: 25px;
-  padding-bottom: 292px;
+  padding: 95px 0;
   width: 100%;
   max-width: 1728px;
 

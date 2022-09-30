@@ -29,7 +29,7 @@ const float = (y: number, reverse: boolean = false) => ({
   } as const,
 });
 
-export const HeaderSection: React.FC<TrackedSectionOptions> = ({
+export const FooterSection: React.FC<TrackedSectionOptions> = ({
   ...trackedSectionOptions
 }) => {
   const { t, i18n } = useTranslation('landing');

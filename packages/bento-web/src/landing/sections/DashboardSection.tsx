@@ -1,8 +1,7 @@
 import dedent from 'dedent';
 import { useTranslation } from 'next-i18next';
 import Image from 'next/future/image';
-import { useRouter } from 'next/router';
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 import styled from 'styled-components';
 
 import {
@@ -13,7 +12,6 @@ import {
 import { useInViewport } from '@/hooks/useInViewport';
 
 import { Colors } from '@/styles';
-import { Analytics } from '@/utils';
 
 import { SectionBadge } from '../components/SectionBadge';
 import { SectionTitle } from '../components/SectionTitle';
@@ -51,17 +49,9 @@ export const DashboardSection: React.FC<TrackedSectionOptions> = ({
   ...trackedSectionOptions
 }) => {
   const { t } = useTranslation('landing');
-  const router = useRouter();
 
   const sectionRef = useRef<HTMLElement>(null);
   const isRendered = useInViewport(sectionRef);
-
-  const onClickLearnMore = useCallback(async () => {
-    await Analytics.logEvent('click_dashboard_landing_link', {
-      medium: 'landing',
-    });
-    router.push('/dashboard');
-  }, []);
 
   return (
     <Wrapper>
@@ -82,10 +72,6 @@ export const DashboardSection: React.FC<TrackedSectionOptions> = ({
                 Investing in DeFi? View not only balances but your stakes for
                 various protocols as well.
               </Paragraph>
-              <LearnMore onClick={onClickLearnMore}>
-                <span>{t('Learn More')}</span>
-                <LearnMoreChevron />
-              </LearnMore>
 
               <ChainLogoList>
                 {CHAINS.map((chain) => (
@@ -139,23 +125,6 @@ const Wrapper = styled.div`
   display: flex;
   position: relative;
 
-  &:before {
-    content: '';
-    width: 100%;
-    height: 420px;
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    background-image: linear-gradient(
-      to bottom,
-      ${Colors.gray900},
-      rgba(0, 0, 0, 0)
-    );
-  }
-
   @media (max-width: 1235px) {
     padding-top: 64px;
   }
@@ -182,37 +151,6 @@ const Paragraph = styled.p`
   letter-spacing: 0.01em;
   color: #ffffff;
 `;
-const LearnMore = styled.button`
-  margin-top: 24px;
-
-  display: flex;
-  align-items: center;
-
-  span {
-    margin-right: 4px;
-
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 100%;
-    letter-spacing: 0.01em;
-    color: #ffffff;
-  }
-`;
-
-const LearnMoreChevron: React.FC = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 20 20"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      d="M8.3332 5L7.1582 6.175L10.9749 10L7.1582 13.825L8.3332 15L13.3332 10L8.3332 5Z"
-      fill="white"
-    />
-  </svg>
-);
 
 const ChainLogoList = styled.div`
   margin-top: 52px;
