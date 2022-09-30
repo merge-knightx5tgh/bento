@@ -1,18 +1,13 @@
 import Image from 'next/future/image';
 import styled from 'styled-components';
 
-import {
-  Portal,
-  TrackedSection,
-  TrackedSectionOptions,
-} from '@/components/system';
+import { TrackedSection, TrackedSectionOptions } from '@/components/system';
 
 import { SectionBadge } from '../components/SectionBadge';
 import { SectionTitle } from '../components/SectionTitle';
 
 const ASSETS = {
   DIAGRAM: '/assets/landing/identity-diagram.png',
-  BACKGROUND: '/assets/landing/identity-background.png',
 } as const;
 
 export const IdentitySection: React.FC<TrackedSectionOptions> = ({
@@ -51,18 +46,6 @@ export const IdentitySection: React.FC<TrackedSectionOptions> = ({
             the identity chain, with all cross-chain identities and actions.
           </Paragraph>
         </Information>
-
-        <Portal id="landing-background">
-          <BackgroundContainer>
-            <BackgroundContent>
-              <BackgroundMargin>
-                <BackgroundImageContainer>
-                  <Background alt="" src={ASSETS.BACKGROUND} />
-                </BackgroundImageContainer>
-              </BackgroundMargin>
-            </BackgroundContent>
-          </BackgroundContainer>
-        </Portal>
 
         <IllustWrapper>
           <IllustContainer>
@@ -124,40 +107,6 @@ const Paragraph = styled.p`
   }
 `;
 
-const BackgroundContainer = styled.div`
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  bottom: 0;
-  right: 0;
-
-  * {
-    user-select: none;
-  }
-`;
-const BackgroundContent = styled.div`
-  margin: 0 auto;
-  width: 100%;
-  max-width: 1180px;
-  height: 100%;
-
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-`;
-const BackgroundMargin = styled.div`
-  margin-right: -232px;
-  margin-bottom: -88px;
-`;
-const BackgroundImageContainer = styled.div`
-  width: 1240px;
-  height: 687.76px;
-`;
-const Background = styled(Image).attrs({
-  width: 1240,
-  height: 687.76,
-})``;
 const IllustWrapper = styled.div`
   position: absolute;
   top: 67px;

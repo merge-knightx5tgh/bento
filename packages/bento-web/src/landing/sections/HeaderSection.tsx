@@ -59,11 +59,9 @@ export const HeaderSection: React.FC = () => {
       </GlobeWrapper>
 
       <Content>
-        <Title>{t('Show who you are.')}</Title>
+        <Title>{t('Discover Your ⚡Web3 World')}</Title>
         <Description>
-          {t('Bento aggregates your identity ')}
-          <br />
-          {t('from the 2nd/3rd web')}
+          {t('Bento aggregates your identity from the 2nd/3rd web')}
         </Description>
         <Button
           onClick={async () => {
@@ -82,28 +80,22 @@ export const HeaderSection: React.FC = () => {
 
 const Header = styled.div`
   width: 100%;
-  height: 550px;
+  height: 494px;
   background: ${Colors.gray900};
 
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  position: relative;
   z-index: 0;
-
-  @media screen and (max-width: 768px) {
-    margin-bottom: -32px;
-  }
-
-  @media screen and (max-width: 560px) {
-    margin-bottom: -100px;
-  }
 `;
 const GlobeWrapper = styled.div`
   width: 100%;
   height: 400px;
 
   position: absolute;
-  top: 100px;
+  top: 94px;
   z-index: 0;
 
   display: flex;
@@ -150,9 +142,9 @@ const GlobeWrapper = styled.div`
 
 const Content = styled.div`
   position: absolute;
-  top: 185px;
   left: 0;
   right: 0;
+  bottom: 0;
   width: 100%;
   z-index: 1;
 
@@ -162,49 +154,46 @@ const Content = styled.div`
 `;
 
 const Title = styled.h1`
+  margin: 0 16px;
   font-weight: 900;
-  font-size: 72px;
-  line-height: 120%;
+  font-size: 64px;
+  line-height: 100%;
   text-align: center;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.06em;
 
   /* FIXME: Tailwind */
-  &,
+  &&,
   & * {
     font-family: ${systemFontStack} !important;
   }
 
   &:lang(ko) {
-    font-size: 64px;
+    font-size: 58px;
   }
 
   color: ${Colors.gray000};
   text-shadow: 0px 2px 24px ${Colors.black};
 
-  @media screen and (max-width: 768px) {
-    font-size: 54px;
+  @media screen and (max-width: 900px) {
+    font-size: 58px;
+  }
 
+  @media screen and (max-width: 768px) {
     &:lang(ko) {
       font-size: 48px;
     }
   }
 
-  @media screen and (max-width: 560px) {
-    margin-bottom: 16px;
-    max-width: 65vw;
-    line-height: 90%;
-  }
-
-  @media screen and (max-width: 425px) {
-    max-width: 90vw;
+  @media screen and (max-width: 512px) {
+    font-size: 48px;
   }
 `;
 
 const Description = styled.p`
-  margin-top: 4px;
+  margin: 12px 16px 0;
 
   font-weight: 600;
-  font-size: 28px;
+  font-size: 20px;
   line-height: 120%;
   text-align: center;
   letter-spacing: -0.02em;
@@ -214,11 +203,11 @@ const Description = styled.p`
 
   @media screen and (max-width: 768px) {
     font-weight: 500;
-    font-size: 24px;
+    font-size: 18px;
   }
 
-  @media screen and (max-width: 560px) {
-    max-width: 90vw;
+  @media screen and (max-width: 582px) {
+    max-width: 380px;
   }
 
   /* FIXME: Tailwind */
@@ -229,7 +218,7 @@ const Description = styled.p`
 `;
 
 const Button = styled.button`
-  margin-top: 20px;
+  margin-top: 24px;
   width: fit-content;
 
   display: flex;

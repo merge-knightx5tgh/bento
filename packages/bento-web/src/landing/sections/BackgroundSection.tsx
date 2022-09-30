@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import styled from 'styled-components';
 
 import {
@@ -11,16 +12,14 @@ import { onMobile, onTablet } from '../utils/breakpoints';
 export const BackgroundSection: React.FC<TrackedSectionOptions> = ({
   ...trackedSectionOptions
 }) => {
+  const { t } = useTranslation('landing');
+
   return (
     <Wrapper {...trackedSectionOptions}>
       <Container>
         <Badge>BACKGROUND</Badge>
         <Title style={{ marginTop: 26 }}>
-          Before Bento,
-          <br />
-          proper dashboards
-          <br />
-          were not available.
+          {t('Dashboards That are Made Right.')}
         </Title>
         <Description style={{ marginTop: 24 }}>
           All dashboard services out there are either:
@@ -32,18 +31,6 @@ export const BackgroundSection: React.FC<TrackedSectionOptions> = ({
           Or maintained as close-source software.
           {`\n`}
           Both making them move timid outside their ecosystem.
-        </Description>
-        <Description style={{ marginTop: 20, color: 'white' }}>
-          We're building Bento to address this.
-          {`\n`}
-          Our goal is to make{' '}
-          <strong>every user track every asset they own,</strong>
-          {`\n`}
-          regardless of chains and types.
-          {`\n`}
-          We’re building <strong>open-source.</strong>
-          {`\n`}
-          Any developer can add support for their protocol/app freely.
         </Description>
 
         <BitcoinIllustContainer>
@@ -61,8 +48,7 @@ export const BackgroundSection: React.FC<TrackedSectionOptions> = ({
 
 const Wrapper = styled(TrackedSection)`
   margin: 0 auto;
-  padding-top: 25px;
-  padding-bottom: 292px;
+  padding: 95px 0;
   width: 100%;
   max-width: 1728px;
 
@@ -107,12 +93,9 @@ const Title = styled.h2`
 
   text-align: center;
   letter-spacing: 0.01em;
-
   color: rgba(255, 255, 255, 0.85);
 
-  @media screen and (max-width: 1040px) {
-    z-index: 1;
-  }
+  z-index: 1;
 
   ${onTablet} {
     font-size: 42px;
@@ -135,12 +118,9 @@ const Description = styled.p`
   text-align: center;
   letter-spacing: 0.01em;
   white-space: break-spaces;
-
   color: rgba(255, 255, 255, 0.66);
 
-  @media screen and (max-width: 1040px) {
-    z-index: 1;
-  }
+  z-index: 1;
 
   ${onTablet} {
     font-size: 15px;
@@ -157,28 +137,25 @@ const BitcoinIllustContainer = styled.div`
 
   position: absolute;
   top: 89px;
-  left: ${-380 + 36}px;
+  left: ${-380 + 75}px;
   z-index: 0;
 
-  @media screen and (max-width: 1040px) {
+  @media screen and (max-width: 1240px) {
     left: -240px;
+    top: 64px;
   }
 
   ${onTablet} {
-    top: 160px;
-    left: -180px;
+    left: -130px;
   }
 
   ${onMobile} {
-    top: 260px;
     left: -120px;
   }
 
   @media screen and (max-width: 400px) {
     width: 280px;
     height: 280px;
-
-    top: 380px;
   }
 `;
 const EthereumIllustContainer = styled.div`
@@ -190,7 +167,7 @@ const EthereumIllustContainer = styled.div`
   right: ${-380 + 75}px;
   z-index: 0;
 
-  @media screen and (max-width: 1040px) {
+  @media screen and (max-width: 1240px) {
     right: -240px;
   }
 
