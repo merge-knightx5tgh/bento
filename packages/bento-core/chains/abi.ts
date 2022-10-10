@@ -37,19 +37,4 @@ export const MinimalABIs = {
       type: 'function',
     },
   ],
-  Staking: [
-    {
-      inputs: [
-        { internalType: 'address', name: '', type: 'address' },
-        {
-          internalType: 'contract IERC20Upgradeable',
-          name: '',
-          type: 'address',
-        },
-      ],
-      name: 'stakedBalanceOf',
-      outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
-      type: 'function',
-    },
-  ],
 };
