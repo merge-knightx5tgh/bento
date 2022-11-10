@@ -65,11 +65,11 @@ const handler = async (req: APIRequest, res: NextApiResponse) => {
   ).toLowerCase() as CosmosSDKBasedNetworks;
 
   const chainAdapters = await fetchChainAdapters();
+  const chain = chainAdapters[network];
 
   const result = await safeAsyncFlatMap(wallets, async (walletAddress) => {
     let account = walletAddress;
     const bech32Address = Bech32Address.fromBech32(walletAddress);
-    let chain = chainAdapters[network];
 
     if (chain.default.type === 'cosmos-sdk') {
       // chainBech32Address
