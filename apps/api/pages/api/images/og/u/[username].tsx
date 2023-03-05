@@ -45,7 +45,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   const [fontData, dataURL] = await Promise.all([
-    getFontBuffer('Pretendard-Black.otf'),
+    getFontBuffer('Satoshi-Black.otf'),
     getDataURL('image/jpeg', 'og-background.jpg'),
   ]);
 
@@ -64,7 +64,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
         style={{
           width: '100%',
           position: 'absolute',
-          bottom: 223,
+          top: 320,
           left: 0,
           right: 0,
           display: 'flex',
@@ -75,9 +75,8 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
           style={{
             fontWeight: 900,
             fontSize: '66px',
-            lineHeight: '100%',
-            letterSpacing: '-0.65px',
-            color: '#FFD978',
+            lineHeight: '112%',
+            color: '#FF80C0',
             textAlign: 'center',
           }}
         >
@@ -90,7 +89,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       height: 640,
       fonts: [
         {
-          name: 'Pretendard',
+          name: 'Satoshi',
           data: fontData,
           weight: 900,
           style: 'normal',
